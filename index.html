@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学反应动力学 · 大纲分级冲刺版全12章总控台（2026本地离线版）</title>
+<style>
+  :root {
+    --bg:#f4f7fb;--surface:#ffffff;--surface-2:#eef4ff;--text:#1e293b;--muted:#64748b;
+    --primary:#2563eb;--primary-bg:#dbeafe;--accent:#7c3aed;--success:#059669;--success-bg:#ecfdf5;
+    --warn:#d97706;--warn-bg:#fffbeb;--danger:#dc2626;--danger-bg:#fef2f2;--border:#e2e8f0;
+    --shadow:0 6px 20px rgba(15,23,42,.07);--radius:14px;
+    --l1:#e11d48;--l1-bg:#fff1f2;--l1-bd:#fecdd3;
+    --l2:#d97706;--l2-bg:#fffbeb;--l2-bd:#fde68a;
+    --l3:#64748b;--l3-bg:#f1f5f9;--l3-bd:#cbd5e1;
+  }
+  [data-theme="dark"] {
+    --bg:#0f172a;--surface:#1e293b;--surface-2:#26354d;--text:#f1f5f9;--muted:#94a3b8;
+    --primary:#60a5fa;--primary-bg:#1e3a8a;--accent:#a78bfa;--success:#34d399;--success-bg:#064e3b;
+    --warn:#fbbf24;--warn-bg:#451a03;--danger:#f87171;--danger-bg:#450a0a;--border:#334155;
+    --shadow:0 6px 20px rgba(0,0,0,.35);
+    --l1:#fb7185;--l1-bg:#3b1220;--l1-bd:#881337;
+    --l2:#fbbf24;--l2-bg:#332208;--l2-bd:#78350f;
+    --l3:#94a3b8;--l3-bg:#182234;--l3-bd:#475569;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  a{color:var(--primary)}
+  header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .badge{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:800;padding:5px 12px;border-radius:8px;font-size:12.5px}
+  .brand h1{font-size:18px;font-weight:800}
+  .controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pill{background:var(--surface-2);border:1px solid var(--border);padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--primary)}
+  .pill-danger{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+  button{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;font-family:inherit}
+  button:hover{border-color:var(--primary);color:var(--primary)}
+  main{max-width:1160px;margin:22px auto 68px;padding:0 18px}
+  .hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow);margin-bottom:20px}
+  .hero h2{font-size:20px;color:var(--primary);margin-bottom:8px}
+  .hero p{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .exam-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .exam-tag{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .exam-tag.hot{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+  .prog-bar-wrap{height:12px;background:var(--border);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+  .prog-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--success));width:0%;transition:width .4s ease}
+  .prog-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;flex-wrap:wrap;gap:8px}
+  .quick-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:16px}
+  .tool-link{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:11px 14px;color:var(--text);transition:transform .14s ease}
+  .tool-link:hover{transform:translateY(-2px);border-color:var(--primary)}
+  .tool-link.accent{border-left-color:var(--accent)}
+  .tool-link.success{border-left-color:var(--success)}
+  .tool-link.warn{border-left-color:var(--warn)}
+  .tool-link strong{font-size:13.8px;color:var(--primary)}
+  .tool-link.accent strong{color:var(--accent)}
+  .tool-link.success strong{color:var(--success)}
+  .tool-link.warn strong{color:var(--warn)}
+  .tool-link span{font-size:12.4px;color:var(--muted)}
+
+  /* Full 12-Chapter Grading Overview Table */
+  .matrix-box{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--primary);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:22px}
+  .matrix-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .matrix-head h3{font-size:16.5px;color:var(--primary);font-weight:800}
+  .matrix-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tier-chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent}
+  .tier-chip.l1{background:var(--l1-bg);color:var(--l1);border-color:var(--l1-bd)}
+  .tier-chip.l2{background:var(--l2-bg);color:var(--l2);border-color:var(--l2-bd)}
+  .tier-chip.l3{background:var(--l3-bg);color:var(--l3);border-color:var(--l3-bd)}
+  .table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+  table.matrix{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  table.matrix th, table.matrix td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.58}
+  table.matrix th{background:var(--surface-2);font-weight:800;font-size:13.2px}
+  table.matrix th.th-l1{background:var(--l1-bg);color:var(--l1)}
+  table.matrix th.th-l2{background:var(--l2-bg);color:var(--l2)}
+  table.matrix th.th-l3{background:var(--l3-bg);color:var(--l3)}
+  table.matrix td.tbl-ch{width:128px;white-space:nowrap;background:var(--surface-2)}
+  table.matrix td.tbl-ch a{text-decoration:none;color:var(--primary)}
+  table.matrix td.tbl-ch a:hover{text-decoration:underline}
+  .tbl-sub{font-size:11.5px;color:var(--muted);white-space:normal;margin-top:3px}
+  .tbl-pitfall{margin-top:6px;padding:4px 7px;border-radius:6px;background:var(--warn-bg);color:var(--warn);font-size:12px;font-weight:600}
+  .matrix-collapsed .table-scroll{display:none}
+
+  .section-title{font-size:16.8px;font-weight:800;margin:24px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(325px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .15s ease}
+  .card:hover{transform:translateY(-2px)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .ch-num{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--primary-bg);color:var(--primary)}
+  .ch-badge-new{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--l1-bg);color:var(--l1)}
+  .ch-stat{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+  .ch-stat.done{background:var(--success-bg);color:var(--success)}
+  .card h3{font-size:16.2px;margin-top:6px;color:var(--text)}
+  .card-tiers{display:flex;flex-direction:column;gap:5px;margin-top:8px;font-size:12.6px;line-height:1.52}
+  .ct-row{padding:5px 8px;border-radius:7px;border-left:3px solid var(--border)}
+  .ct-row.l1{background:var(--l1-bg);border-left-color:var(--l1)}
+  .ct-row.l2{background:var(--l2-bg);border-left-color:var(--l2)}
+  .ct-row.l3{background:var(--l3-bg);border-left-color:var(--l3);color:var(--muted)}
+  .ct-row b{margin-right:4px}
+  .mini-bar-wrap{height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-top:9px}
+  .mini-bar{height:100%;background:var(--success);width:0%;transition:width .35s ease}
+  .card-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:9px;border-top:1px dashed var(--border);align-items:center}
+  .btn-open{text-decoration:none;font-size:12.6px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--primary);color:#fff}
+  .btn-open:hover{opacity:.92}
+  .btn-md{text-decoration:none;font-size:12.2px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--border);color:var(--text);background:var(--bg)}
+  .btn-md:hover{border-color:var(--primary);color:var(--primary)}
+  .ch-meta-pill{margin-left:auto;font-size:11.6px;color:var(--muted)}
+  .extra-box{margin-top:22px;background:var(--warn-bg);border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:10px;padding:14px 18px;font-size:13.5px}
+  .extra-box ul{margin:6px 0 0 18px}
+  .extra-box li{margin-bottom:5px}
+  .extra-box code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  [data-theme="dark"] .extra-box code{background:rgba(255,255,255,.1)}
+  @media (max-width: 640px) {
+    header{padding:11px 14px}
+    .brand h1{font-size:15.2px}
+    main{padding:0 12px;margin:14px auto 48px}
+    .hero,.matrix-box{padding:15px}
+    .hero h2{font-size:17.2px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">大纲分级冲刺版 · 本地离线</span>
+    <h1>国科大《化学反应动力学》全12章大纲分级冲刺总控台</h1>
+  </div>
+  <div class="controls">
+    <span class="pill pill-danger" id="countdownPill">📅 2026-12-29 闭卷考试</span>
+    <span class="pill" id="overallPill">冲刺进度：0 / 51 节</span>
+    <button id="refreshBtn">🔄 刷新进度</button>
+    <button id="themeBtn">🌙 夜间模式</button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h2>🚀 大纲分级冲刺总控台（12 章三级高光讲义 + 大纲对齐版名词填空刷题库 + 本地双击即用）</h2>
+    <div class="exam-strip">
+      <span class="exam-tag hot">🕒 2026-12-29 08:30–10:10 教二 204</span>
+      <span class="exam-tag">📝 名词解释 4×3=12分 ＋ 填空 20×2=40分 ＋ 计算推导 4×12=48分（含1题实验）</span>
+      <span class="exam-tag">🔥 必会推导全高光 · 📌 复杂推导默认折叠 · ⏭️ 大纲已删整块跳过</span>
+      <span class="exam-tag">🧮 可带无存储计算器</span>
+    </div>
+    <p>本冲刺版严格对照 35 页《复习大纲》与 29 道官方作业，将全 12 章逐页伴读讲义划分为 <strong>🔥 Level 1 必会推导（暖金高光公式卡）</strong>、<strong>📌 Level 2 只背结论（繁琐推导默认折叠）</strong>、<strong>⏭️ Level 3 大纲已删（整块折叠免打卡）</strong> 三级，<strong>0 删改原公式、0 丢失原内容</strong>，并完整保留原页扫描图弹窗与跨章锚点自动展开跳转。</p>
+    <div class="prog-bar-wrap"><div class="prog-bar" id="overallBar"></div></div>
+    <div class="prog-meta">
+      <span id="overallText">已完成 0 / 51 个核心冲刺小节（0%，已自动排除 10 个大纲已删节）</span>
+      <span>纯本地 <code>file://</code> 双击离线可用 · 独立冲刺进度存储</span>
+    </div>
+
+    <div class="quick-tools">
+      <a class="tool-link accent" href="quiz.html">
+        <strong>🎯 全12章大纲对齐版名词填空刷题库</strong>
+        <span>109 条大纲对齐纯定义名词 · 135 题填空 · 背单词模式 · 52 分模考</span>
+      </a>
+      <a class="tool-link success" href="pdfs/大纲对齐版_按章必背含答案.pdf" target="_blank" rel="noopener">
+        <strong>🖨️ 大纲对齐版 · 按章必背 PDF（含答案）</strong>
+        <span>严格对齐《复习大纲》原定义，按章合排 109 名词 + 全部补漏填空</span>
+      </a>
+      <a class="tool-link success" href="pdfs/大纲对齐版_按章默写无答案.pdf" target="_blank" rel="noopener">
+        <strong>✍️ 大纲对齐版 · 按章默写 PDF（无答案）</strong>
+        <span>纯定义清爽默写版，留足横线提笔闭卷自测名词与填空</span>
+      </a>
+      <a class="tool-link warn" href="pdfs/作业题目_主考知识点.pdf" target="_blank" rel="noopener">
+        <strong>📄 作业题目与主考知识点 PDF（29 题）</strong>
+        <span>第 1–7、9 章全套官方作业原题 + 逐题主考知识点速查</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="matrix-box" id="matrixBox">
+    <div class="matrix-head">
+      <h3>📊 全 12 章学习深度分级总览表（对照 35 页复习大纲 + 29 道作业）</h3>
+      <div class="matrix-controls">
+        <span class="tier-chip l1">🔥 必会推导（48分大题）</span>
+        <span class="tier-chip l2">📌 只背结论（52分名填）</span>
+        <span class="tier-chip l3">⏭️ 大纲已删（直接跳过）</span>
+        <button id="toggleMatrixBtn">📁 收起总览表</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>章节</th>
+            <th class="th-l1">① 🔥 必会推导 &amp; 做题必用</th>
+            <th class="th-l2">② 📌 只背定义 / 结论（折叠繁琐推导）</th>
+            <th class="th-l3">③ ⏭️ 大纲已删 / 直接跳过 + ⚠️ 避坑</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch01.html"><strong>第 1 章</strong><br>动力学基本概念</a>
+            <div class="tbl-sub">9题作业 · 积分/半寿期必推</div>
+          </td>
+          <td class="tbl-l1">§1-2 反应速率定义与恒容浓度/分压换算（作业 1、3、4、6）；§1-4 零/一/二/三/n 级动力学方程积分、半寿期与平均寿命（作业 1–6、二章 1）；§1-5 反应级数测定——尝试法/作图法（作业 7、二章 2）；§1-6 Arrhenius 公式与两点法求 Eₐ（合卷 3a）；第一章全部习题 1–7 逐题会手推</td>
+          <td class="tbl-l2">§1-1 绪论：3 基本任务、总包/简单/复杂/基元/态-态反应定义；§1-3 速率方程、级数、分子数、浓度级数 vs 时间级数；§1-5 半寿期法、微分法、孤立法结论公式；§1-6 Van&#x27;t Hoff 规则与活化能曲线意义；§1-7 仅背 Tolman 活化能一句话定义</td>
+          <td class="tbl-l3">§1-6 Arrhenius 改进式繁琐展开讨论（已折叠）；§1-7 基元反应活化能 Tolman 数学推导与 H/O₂ 轨道能级图（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 大纲 P5 三级非比例积分式对数分子漏印下标 0（印为 [A][B]，正确应为 ln([A][B]₀/([A]₀[B]))）；第一章第 6 题求 B 的半寿期时 [A] 必须写全 [A]₀ − a[B]₀/(2b)，切勿漏项！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch02.html"><strong>第 2 章</strong><br>复杂反应</a>
+            <div class="tbl-sub">7题作业 · SSA/PEA必推</div>
+          </td>
+          <td class="tbl-l1">§2-4 稳态近似（SSA）与平衡假设（PEA）消中间体求速率式与总包 Eₐ（作业 5、6、7、8）；§2-5 由经验速率式拟链反应机理与 HBr/HCl 稳态消元（作业 9）；§2-1 混合级数可逆反应（作业 3）与 §2-2 较高级数连续反应消元（作业 4）对应套路</td>
+          <td class="tbl-l2">§2-1/2-2/2-3 对峙/连续/平行反应定义、平衡比、产物比与决速步规律；§2-4 稳态、SSA、PEA 原定义与适用条件（含 PEA“与速控步后快步无关”）；平行反应总包活化能 Eₐ = (k₂Eₐ₂ + k₃Eₐ₃)/(k₂+k₃)</td>
+          <td class="tbl-l3">§2-1/2-2/2-3 作业未涵盖的复杂对峙/连续/平行大段积分与 t_max 繁琐推导（已折叠）；§2-5 机理推测大段文字与键能估算细部（已折叠，仅保留核心 HBr 稳态消元）；§2-6 数值方法 Euler/改进 Euler/Runge-Kutta（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 大纲 P7 平行反应当 k₁ ≫ k₂ 时错印为 k = k₂（正确应为总包 k ≈ k₁）；第二章作业 3 官方答案中 β 符号与展开式不一致，以课件记号核对为准。</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch03.html"><strong>第 3 章</strong><br>动力学测定</a>
+            <div class="tbl-sub">4题作业 · 必考12分实验题</div>
+          </td>
+          <td class="tbl-l1">§3-1 线性物理量 Pₜ 替代浓度推导二级反应积分式 + 8 组数据算 k（作业 1–2）；§3-1 1-1 / 1-2 / 2-2 级对峙反应弛豫时间 τ⁻¹ 推导与反求 k_f, k_r（作业 3–4）</td>
+          <td class="tbl-l2">§3-1 实验三环节名称与范围：热引发(300–3000 K)/光活化(120–700 nm)、4 流动系统、9 检测法；§3-1 管式流动反应器接触时间 t = Az/u 结论；§3-1 弛豫 4 种扰动（温跃/压跃/超声/电脉冲）与闪光光解原理；§3-2 最小二乘法斜率 b / 截距 a 与相关系数 r 判据（0.95 / 0.90）</td>
+          <td class="tbl-l3">仪器内部复杂光路/机械构造细节、管流微元推导与大段活度修正推导（已折叠）；§3-2 最小二乘法偏导代数展开细节（已折叠，背结果式即可）<div class="tbl-pitfall">⚠️ 大纲 P10 弛豫时间“到达平衡整个途径 1/e”表述有偏差——正确物理含义为偏离平衡浓度差 δ 衰减至初始偏差 δ₀ 的 1/e（即 δ/δ₀ = 1/e）所需时间。</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch04.html"><strong>第 4 章</strong><br>溶液反应动力学</a>
+            <div class="tbl-sub">2题作业 · 扩散/慢反应必推</div>
+          </td>
+          <td class="tbl-l1">§4-3 扩散控制 k_D = 4π(D_A+D_B)R（同种粒子 ÷2、乘 10³ N_A 换算；作业 2）；§4-3 异号离子扩散控制与 §4-4 慢反应的温度效应分析（作业 1）</td>
+          <td class="tbl-l2">§4-1 液相特点、溶剂物理/化学效应、笼效应；§4-2 Fick 第一定律、传导/淌度、传导-扩散方程与 4 假设（球对称积分推导已折叠）；§4-5 原盐效应结论式 lg k = lg k⁰ + 1.02 z_A z_B I^{1/2} 与增减规律（推导已折叠）；§4-6 压力效应/活化体积 ΔV≠ 结论式与加压增减方向（推导与金溶出细节已折叠）</td>
+          <td class="tbl-l3">§4-7 Hammett 线性自由能关系（LFER）（整节大纲已删，默认折叠）；§4-8 电子转移反应 / Marcus 理论（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 大纲 P13 离子库仑势错印为 Z_A Z_A（正确应为 Z_A Z_B）；第四章作业 2 碘原子复合务必检查同种粒子 ÷2 及 cm³ → L（÷10³）的摩尔换算！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch05.html"><strong>第 5 章</strong><br>催化反应</a>
+            <div class="tbl-sub">3题作业 · 酶/复相必推</div>
+          </td>
+          <td class="tbl-l1">§5-4 米氏方程与未竞争阻化稳态推导及表观参数 V_max&#x27;, K_M&#x27;（作业 2）；§5-5 Langmuir 吸附平衡 → 产物脱附为决速步推导及吸附极限讨论（作业 1）；§5-5 竞争吸附下表观活化能 Eₐ 与决速步活化能/吸附热关系（作业 3）</td>
+          <td class="tbl-l2">§5.1 催化/催化剂定义与 2 大基本特征；§5.2 均相催化 5 大类、酸催化作图两步与酸碱 pH 曲线；§5.3 自催化与化学振荡概念与特征（复杂积分/特征根推导已折叠）；§5-4 酶催化 4 特点与竞争/未竞争/非竞争阻化双倒数图对比；§5-5 复相催化 5 步、化学吸附 6 特征、Langmuir 4 条件、扩散控制式、L-H vs E-R</td>
+          <td class="tbl-l3">§5.6 非均相光化学催化（整节大纲已删，默认折叠）；§5.2 气相/金属离子催化长推导与 §5.3 Logistic/Lotka 数学推导（已折叠）<div class="tbl-pitfall">⚠️ 作业 3 竞争吸附表观活化能务必注意吸附热 Q &gt; 0 与吸附焓 ΔH_ads = −Q &lt; 0 的符号约定；作业 2 未竞争阻化中抑制剂 I 仅结合 ES 络合物，不结合游离酶 E。</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch06.html"><strong>第 6 章</strong><br>势能面和反应途径</a>
+            <div class="tbl-sub">1题作业 · L-J势极值必推</div>
+          </td>
+          <td class="tbl-l1">§6-1 Lennard-Jones 12-6 势求极小值核间距 r_m = 2^{1/6}σ 与势阱深 V(r_m) = −ε（合卷第 2 题）</td>
+          <td class="tbl-l2">§6-1 B-O 近似含义、静态/动态研究、分子间作用力；§6-2 分子键势 3 模型名称与公式（谐振子、Morse、Rydberg）；§6-3 内坐标数（非线性 3N−6 / 线性 3N−5）、势能面、反应坐标、过渡态/鞍点；§6-5 从头计算/DFT/半经验概念（B-O 哈密顿繁琐展开已折叠）；§6-6 5 种对称操作、轨道对称性守恒与 HOMO/LUMO 前线轨道</td>
+          <td class="tbl-l3">§6-4 多原子势能函数 LEP / LEPS 解析构造推导（整节大纲已删，默认折叠）；§6-6 群论特征标表繁琐计算（已折叠可跳过）<div class="tbl-pitfall">⚠️ 务必区分 L-J 势中的零势距离 σ（V(σ) = 0）与平衡核间距 r_m = 2^{1/6}σ ≈ 1.122σ（V(r_m) = −ε），求极值后别忘了用 V&#x27;&#x27;(r_m) &gt; 0 验明极小值！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch07.html"><strong>第 7 章</strong><br>双分子碰撞动力学</a>
+            <div class="tbl-sub">1题作业 · 碰撞截面/Ea必推</div>
+          </td>
+          <td class="tbl-l1">§7.1 平均相对速率 ⟨u_R⟩ = √(8k_BT/(πμ)) 与由反应截面积分求 k(T)（合卷第 1 题）；§7.1 连心线模型截面 σ_R = πd²(1−ε_c/ε)、热速率常数 k(T) 与 Eₐ = E_c + ½RT 推导</td>
+          <td class="tbl-l2">§7.1 简单碰撞理论假设、碰撞频率 Z_AB、阈能、指前因子 A(T)；§7.2 三类碰撞、折合质量 μ、偏转角 χ = π − 2θ 结论（繁琐几何积分已折叠）；§7.2 微分散射截面 I 与微分反应截面 I_R = P_R I 及 σ_R 关系；§7.3 经典轨线法（QCT）思想与 9 个初始参数（Hamilton 方程组展开已折叠）</td>
+          <td class="tbl-l3">半经典与量子散射数学方程（大纲已删，不考）；§7.2 偏转角 χ(E,b) 繁琐积分与 §7.3 12 个正则方程展开（已折叠）<div class="tbl-pitfall">⚠️ 大纲 P21 错印 exp(−E_c / k_BT)（正确应为分子级 −ε_c/(k_BT) 或摩尔级 −E_c/(RT)）；P22 错印 I_R = I_R I（正确应为 I_R = P_R I）。</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch08.html"><strong>第 8 章</strong><br>实验化学动力学</a>
+            <div class="tbl-sub">概念填空高频 · 鱼叉/早晚垒</div>
+          </td>
+          <td class="tbl-l1">无必推大题；§8.1 鱼叉机理临界距离 R_c = e²/[4πε₀(IE−EA)] 与反应截面 σ_R = πR_c² 会代入计算即可</td>
+          <td class="tbl-l2">§8.1 分子束 3 分类（扩散/超声/交叉）与 2 大困难、选态 5 法、检测 4 法；§8.1 产物角分布判直接型（向前/向后）vs 复合型（前后对称）、旁观者-掠夺、鱼叉机理；§8.2 态分辨光谱 5 大技术（IR 化学发光/LIF/拉曼/REMPI/飞秒化学）；§8.4 Polanyi 规则：早垒 vs 晚垒与平动能/振动能的促进效果</td>
+          <td class="tbl-l3">§8.3 H + H₂ 与 §8.4 F + H₂ 具体分子束案例繁琐实验细节（已折叠可跳过）<div class="tbl-pitfall">⚠️ 本章无必推计算大题，全章主抓名词与填空！鱼叉公式实用换算记住 R_c(Å) ≈ 14.40 / [IE(eV) − EA(eV)]；早垒对应放能反应（平动能有效、产物振动激发），晚垒对应吸能反应（振动能有效）。</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch09.html"><strong>第 9 章</strong><br>过渡态理论（TST）</a>
+            <div class="tbl-sub">2题作业 · 核心压轴大题</div>
+          </td>
+          <td class="tbl-l1">§9.4 两点法求 Eₐ 与活化热力学量 ΔU≠, ΔH≠, ΔG≠, ΔS≠ 及指前因子 A（合卷第 3 题）；§9.5 配分函数（平/转/振/电）正算速率常数 k(T)（合卷第 4 题——虽大纲删推导但有官方作业，保留必会！）</td>
+          <td class="tbl-l2">§9.2 分隔面、反应性/非反应性轨线、传统 TST 4 假设、k_BT/h、实频数（3N−7 / 3N−6）与 Eyring 结论式；§9.3 3 项量子修正、校正因子 κ(T) 与隧道效应；§9.4 热力学速率式与恒压/恒容 Eₐ、A 关系结论；§9.7 飞秒过渡态光谱学（FTS）概念</td>
+          <td class="tbl-l3">§9.2 相空间通量严格统计积分推导（大纲已删，已折叠，保留 Eyring 最终结论）；§9.6 变分过渡态理论（CVT / VTST）（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 合卷第 3 题（O + HO₂）官方答案采用气相标准态 p⊖ = 1 atm（R&#x27; = 0.082），且直接取 ΔH≠ = Eₐ − RT = −4.25 kJ/mol，得 ΔG≠ = 20.63 kJ/mol、ΔS≠ = −83.49 J/(K·mol)；合卷第 4 题为官方必会配分函数计算！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch10.html"><strong>第 10 章</strong><br>单分子反应动力学</a>
+            <div class="tbl-sub">L-H 5行推导高频必考</div>
+          </td>
+          <td class="tbl-l1">§10.2 Lindemann-Hinshelwood 5 行稳态推导单分子速率常数 k_u 及高压（一级）/低压（二级）极限</td>
+          <td class="tbl-l2">§10.1 富能分子的 3 种形成来源（碰撞传能/化学活化/辐射吸收）；§10.2 降变（fall-off）定义、1/k_u 倒数线性式与 L-H 理论 4 项不足；§10.3 RRK 4 假设、k_d(ε) = A[(ε−ε_c)/ε]^{s−1} 公式与 3 项不足（量子组合推导已折叠）；§10.4 RRKM 状态数 W(ε)/态密度 N(ε)、活性与非活性自由度、高压极限回归 Eyring 结论（微正则二重积分已折叠）</td>
+          <td class="tbl-l3">§10.2 Hinshelwood 修正细节（大纲已删，已折叠）；§10.3 RRK 量子组合与长积分、§10.4 RRKM 繁琐长推导（大纲已删，已折叠）<div class="tbl-pitfall">⚠️ Lindemann 理论 5 行稳态推导 + 高低压极限 + 降变曲线 + 倒数式 1/k_u = 1/k_∞ + 1/(k₁P) 务必闭卷滚瓜烂熟；RRK/RRKM 严禁死磕复杂积分，抓假设与高压回归 Eyring 结论！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch11.html"><strong>第 11 章</strong><br>燃烧化学</a>
+            <div class="tbl-sub">链反应/爆炸极限判据必背</div>
+          </td>
+          <td class="tbl-l1">§11.2 链载体动力学方程 dn/dt = W₀ − (g−f)n 的三判据（f&gt;g 爆炸、f=g 临界、f&lt;g 稳态）与稳态/积分结论</td>
+          <td class="tbl-l2">§11.1 链式/直链/支链/退化支链定义、链载体、平均链长定义；§11.2 爆炸、热爆炸 vs 等温爆炸概念、氢氧三重爆炸极限 P_I, P_II, P_III 物理原因与 n(t) 积分结论</td>
+          <td class="tbl-l3">§11.1 Rice-Herzfeld 乙烷热解长推导、自由基/阴离子聚合反应动力学（大纲已删，已折叠）；§11.3 甲烷燃烧/氧化具体机理（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 牢记氢氧体系的分支因子 f = 2k₂[O₂] 与终止因子 g = k₄ + k₅[O₂][M]：第一极限 P_I 由器壁复相终止与链分支竞争决定，第二极限 P_II 由气相三体终止 H+O₂+M→HO₂+M 主导！</div></td>
+        </tr>
+        <tr>
+          <td class="tbl-ch">
+            <a href="ch12.html"><strong>第 12 章</strong><br>大气化学</a>
+            <div class="tbl-sub">大气五层/荧光寿命必会</div>
+          </td>
+          <td class="tbl-l1">§12.3 荧光寿命 τ_f = 1/(k_f + k_ic + k_isc) 与荧光量子产率 φ_f = k_f τ_f（及 τ_f⁰ = τ_f / φ_f）</td>
+          <td class="tbl-l2">§12.1 大气五层高度与温度随高度趋势（对流层降 → 平流层升 → 中层降 → 热层升 → 外层）；§12.2 对流层主要组分与微量组分；§12.3 Lambert-Beer、Einstein 光化当量定律、选择吸收两条件、Franck-Condon、A* 五命运、荧光/磷光/IC/ISC、量子产率、光解离分类</td>
+          <td class="tbl-l3">§12.3 T₁ 态磷光衰减冗长推导（已折叠，背概念与 S₁ 荧光式即可）；§12.4 平流层臭氧 Chapman 稳态长推导与 HOₓ/NOₓ/ClOₓ 催化破坏循环细部（整节大纲已删，默认折叠）<div class="tbl-pitfall">⚠️ 大纲 P34 中层温度趋势错印为“随温度增加而下降”——正确应为“随高度增加而下降”！大气五层温度随高度趋势口诀：降（对流）- 升（平流）- 降（中层）- 升（热层）。</div></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="section-title">📘 上篇：宏观、实验与催化动力学（第 1–5 章 · 25 题作业核心）</div>
+  <div class="grid" id="gridUpper"></div>
+
+  <div class="section-title">🔬 中篇：微观反应动力学与单分子理论（第 6–10 章 · 4 题合卷作业 + L-H 推导）</div>
+  <div class="grid" id="gridMiddle"></div>
+
+  <div class="section-title">🔥 下篇：多组元体系动力学——燃烧与大气化学（第 11–12 章 · 爆炸判据与光化学）</div>
+  <div class="grid" id="gridLower"></div>
+
+  <div class="extra-box">
+    <strong>⚠️ 35 页《复习大纲》印刷错漏与官方答案必防避坑汇总（全 12 章 7 处）：</strong>
+    <ul>
+      <li><b>第 1 章（大纲 P5）</b>：三级非比例对数分子漏下标 0，正确为 <code>ln([A][B]₀/([A]₀[B]))</code>；<a href="ch01.html#hw6">第 1 章作业 6</a> 求 B 半寿期切勿漏写 <code>[A]₀ −</code>。</li>
+      <li><b>第 2 章（大纲 P7）</b>：平行反应 <code>k₁ ≫ k₂</code> 错印为 <code>k = k₂</code>，正确应为 <code>k ≈ k₁</code>；<a href="ch02.html#u84">作业 3</a> 以课件 β 符号为准。</li>
+      <li><b>第 3 章（大纲 P10）</b>：弛豫时间“到达平衡整个途径 1/e”表述偏差，实为偏离平衡浓度差 δ 衰减至初始偏差 δ₀ 的 <code>1/e</code>（见 <a href="ch03.html#hw3">第 3 章作业 3–4</a>）。</li>
+      <li><b>第 4 章（大纲 P13）</b>：离子库仑势错印 <code>Z_A Z_A</code>，正确为 <code>Z_A Z_B</code>；<a href="ch04.html#hw2">作业 2</a> 碘原子复合注意同种粒子 ÷2 与 10³ 换算。</li>
+      <li><b>第 7 章（大纲 P21、P22）</b>：P21 错印 <code>exp(−E_c/k_BT)</code>（应为 <code>−ε_c/k_BT</code> 或 <code>−E_c/RT</code>）；P22 错印 <code>I_R = I_R I</code>（正确 <code>I_R = P_R I</code>）。</li>
+      <li><b>第 9 章（合卷第 3 题口径）</b>：<a href="ch09.html#hw3">O + HO₂</a> 官方答案取气相标准态 <code>p⊖ = 1 atm</code> 且 <code>ΔH≠ = Eₐ − RT = −4.25 kJ/mol</code>；<a href="ch09.html#hw4">合卷第 4 题</a> 配分函数计算虽大纲略推导但属官方作业必会。</li>
+      <li><b>第 12 章（大纲 P34）</b>：中层错印为“随温度增加而下降”，正确应为“随高度增加而下降”（五层温度随高度：降-升-降-升）。</li>
+    </ul>
+  </div>
+</main>
+<script>
+const CHAPTERS = [{"id": 1, "part": "upper", "tag": "9题作业 · 积分/半寿期必推", "title": "第一章 动力学基本概念", "secs": 6, "quiz": 14, "imgs": 25, "key": "kinetics_sprint26_ch1_v1", "html": "ch01.html", "md": "md/01.md", "mustCount": 17, "l1": "§1-2 反应速率定义与恒容浓度/分压换算（作业 1、3、4、6）；§1-4 零/一/二/三/n 级动力学方程积分、半寿期与平均寿命（作业 1–6、二章 1）", "l2": "§1-1 绪论：3 基本任务、总包/简单/复杂/基元/态-态反应定义；§1-3 速率方程、级数、分子数、浓度级数 vs 时间级数", "l3": "§1-6 Arrhenius 改进式繁琐展开讨论（已折叠）；§1-7 基元反应活化能 Tolman 数学推导与 H/O₂ 轨道能级图（整节大纲已删，默认折叠）", "pitfall": "大纲 P5 三级非比例积分式对数分子漏印下标 0（印为 [A][B]，正确应为 ln([A][B]₀/([A]₀[B]))）；第一章第 6 题求 B 的半寿期时 [A] 必须写全 [A]₀ − a[B]₀/(2b)，切勿漏项！"}, {"id": 2, "part": "upper", "tag": "7题作业 · SSA/PEA必推", "title": "第二章 复杂反应", "secs": 5, "quiz": 12, "imgs": 28, "key": "kinetics_sprint26_ch2_v1", "html": "ch02.html", "md": "md/02.md", "mustCount": 14, "l1": "§2-4 稳态近似（SSA）与平衡假设（PEA）消中间体求速率式与总包 Eₐ（作业 5、6、7、8）；§2-5 由经验速率式拟链反应机理与 HBr/HCl 稳态消元（作业 9）", "l2": "§2-1/2-2/2-3 对峙/连续/平行反应定义、平衡比、产物比与决速步规律；§2-4 稳态、SSA、PEA 原定义与适用条件（含 PEA“与速控步后快步无关”）", "l3": "§2-1/2-2/2-3 作业未涵盖的复杂对峙/连续/平行大段积分与 t_max 繁琐推导（已折叠）；§2-5 机理推测大段文字与键能估算细部（已折叠，仅保留核心 HBr 稳态消元）", "pitfall": "大纲 P7 平行反应当 k₁ ≫ k₂ 时错印为 k = k₂（正确应为总包 k ≈ k₁）；第二章作业 3 官方答案中 β 符号与展开式不一致，以课件记号核对为准。"}, {"id": 3, "part": "upper", "tag": "4题作业 · 必考12分实验题", "title": "第三章 动力学测定", "secs": 4, "quiz": 8, "imgs": 15, "key": "kinetics_sprint26_ch3_v1", "html": "ch03.html", "md": "md/03.md", "mustCount": 15, "l1": "§3-1 线性物理量 Pₜ 替代浓度推导二级反应积分式 + 8 组数据算 k（作业 1–2）；§3-1 1-1 / 1-2 / 2-2 级对峙反应弛豫时间 τ⁻¹ 推导与反求 k_f, k_r（作业 3–4）", "l2": "§3-1 实验三环节名称与范围：热引发(300–3000 K)/光活化(120–700 nm)、4 流动系统、9 检测法；§3-1 管式流动反应器接触时间 t = Az/u 结论", "l3": "仪器内部复杂光路/机械构造细节、管流微元推导与大段活度修正推导（已折叠）；§3-2 最小二乘法偏导代数展开细节（已折叠，背结果式即可）", "pitfall": "大纲 P10 弛豫时间“到达平衡整个途径 1/e”表述有偏差——正确物理含义为偏离平衡浓度差 δ 衰减至初始偏差 δ₀ 的 1/e（即 δ/δ₀ = 1/e）所需时间。"}, {"id": 4, "part": "upper", "tag": "2题作业 · 扩散/慢反应必推", "title": "第四章 溶液反应动力学", "secs": 6, "quiz": 12, "imgs": 27, "key": "kinetics_sprint26_ch4_v1", "html": "ch04.html", "md": "md/04.md", "mustCount": 9, "l1": "§4-3 扩散控制 k_D = 4π(D_A+D_B)R（同种粒子 ÷2、乘 10³ N_A 换算；作业 2）；§4-3 异号离子扩散控制与 §4-4 慢反应的温度效应分析（作业 1）", "l2": "§4-1 液相特点、溶剂物理/化学效应、笼效应；§4-2 Fick 第一定律、传导/淌度、传导-扩散方程与 4 假设（球对称积分推导已折叠）", "l3": "§4-7 Hammett 线性自由能关系（LFER）（整节大纲已删，默认折叠）；§4-8 电子转移反应 / Marcus 理论（整节大纲已删，默认折叠）", "pitfall": "大纲 P13 离子库仑势错印为 Z_A Z_A（正确应为 Z_A Z_B）；第四章作业 2 碘原子复合务必检查同种粒子 ÷2 及 cm³ → L（÷10³）的摩尔换算！"}, {"id": 5, "part": "upper", "tag": "3题作业 · 酶/复相必推", "title": "第五章 催化反应", "secs": 5, "quiz": 12, "imgs": 30, "key": "kinetics_sprint26_ch5_v1", "html": "ch05.html", "md": "md/05.md", "mustCount": 7, "l1": "§5-4 米氏方程与未竞争阻化稳态推导及表观参数 V_max', K_M'（作业 2）；§5-5 Langmuir 吸附平衡 → 产物脱附为决速步推导及吸附极限讨论（作业 1）", "l2": "§5.1 催化/催化剂定义与 2 大基本特征；§5.2 均相催化 5 大类、酸催化作图两步与酸碱 pH 曲线", "l3": "§5.6 非均相光化学催化（整节大纲已删，默认折叠）；§5.2 气相/金属离子催化长推导与 §5.3 Logistic/Lotka 数学推导（已折叠）", "pitfall": "作业 3 竞争吸附表观活化能务必注意吸附热 Q > 0 与吸附焓 ΔH_ads = −Q < 0 的符号约定；作业 2 未竞争阻化中抑制剂 I 仅结合 ES 络合物，不结合游离酶 E。"}, {"id": 6, "part": "middle", "tag": "1题作业 · L-J势极值必推", "title": "第六章 势能面和反应途径", "secs": 5, "quiz": 12, "imgs": 20, "key": "kinetics_sprint26_ch6_v1", "html": "ch06.html", "md": "md/06.md", "mustCount": 6, "l1": "§6-1 Lennard-Jones 12-6 势求极小值核间距 r_m = 2^{1/6}σ 与势阱深 V(r_m) = −ε（合卷第 2 题）", "l2": "§6-1 B-O 近似含义、静态/动态研究、分子间作用力；§6-2 分子键势 3 模型名称与公式（谐振子、Morse、Rydberg）", "l3": "§6-4 多原子势能函数 LEP / LEPS 解析构造推导（整节大纲已删，默认折叠）；§6-6 群论特征标表繁琐计算（已折叠可跳过）", "pitfall": "务必区分 L-J 势中的零势距离 σ（V(σ) = 0）与平衡核间距 r_m = 2^{1/6}σ ≈ 1.122σ（V(r_m) = −ε），求极值后别忘了用 V''(r_m) > 0 验明极小值！"}, {"id": 7, "part": "middle", "tag": "1题作业 · 碰撞截面/Ea必推", "title": "第七章 双分子碰撞动力学", "secs": 3, "quiz": 8, "imgs": 18, "key": "kinetics_sprint26_ch7_v1", "html": "ch07.html", "md": "md/07.md", "mustCount": 11, "l1": "§7.1 平均相对速率 ⟨u_R⟩ = √(8k_BT/(πμ)) 与由反应截面积分求 k(T)（合卷第 1 题）；§7.1 连心线模型截面 σ_R = πd²(1−ε_c/ε)、热速率常数 k(T) 与 Eₐ = E_c + ½RT 推导", "l2": "§7.1 简单碰撞理论假设、碰撞频率 Z_AB、阈能、指前因子 A(T)；§7.2 三类碰撞、折合质量 μ、偏转角 χ = π − 2θ 结论（繁琐几何积分已折叠）", "l3": "半经典与量子散射数学方程（大纲已删，不考）；§7.2 偏转角 χ(E,b) 繁琐积分与 §7.3 12 个正则方程展开（已折叠）", "pitfall": "大纲 P21 错印 exp(−E_c / k_BT)（正确应为分子级 −ε_c/(k_BT) 或摩尔级 −E_c/(RT)）；P22 错印 I_R = I_R I（正确应为 I_R = P_R I）。"}, {"id": 8, "part": "middle", "tag": "概念填空高频 · 鱼叉/早晚垒", "title": "第八章 实验化学动力学", "secs": 3, "quiz": 8, "imgs": 7, "key": "kinetics_sprint26_ch8_v1", "html": "ch08.html", "md": "md/08.md", "mustCount": 2, "l1": "无必推大题；§8.1 鱼叉机理临界距离 R_c = e²/[4πε₀(IE−EA)] 与反应截面 σ_R = πR_c² 会代入计算即可", "l2": "§8.1 分子束 3 分类（扩散/超声/交叉）与 2 大困难、选态 5 法、检测 4 法；§8.1 产物角分布判直接型（向前/向后）vs 复合型（前后对称）、旁观者-掠夺、鱼叉机理", "l3": "§8.3 H + H₂ 与 §8.4 F + H₂ 具体分子束案例繁琐实验细节（已折叠可跳过）", "pitfall": "本章无必推计算大题，全章主抓名词与填空！鱼叉公式实用换算记住 R_c(Å) ≈ 14.40 / [IE(eV) − EA(eV)]；早垒对应放能反应（平动能有效、产物振动激发），晚垒对应吸能反应（振动能有效）。"}, {"id": 9, "part": "middle", "tag": "2题作业 · 核心压轴大题", "title": "第九章 过渡态理论（TST）", "secs": 5, "quiz": 10, "imgs": 18, "key": "kinetics_sprint26_ch9_v1", "html": "ch09.html", "md": "md/09.md", "mustCount": 14, "l1": "§9.4 两点法求 Eₐ 与活化热力学量 ΔU≠, ΔH≠, ΔG≠, ΔS≠ 及指前因子 A（合卷第 3 题）；§9.5 配分函数（平/转/振/电）正算速率常数 k(T)（合卷第 4 题——虽大纲删推导但有官方作业，保留必会！）", "l2": "§9.2 分隔面、反应性/非反应性轨线、传统 TST 4 假设、k_BT/h、实频数（3N−7 / 3N−6）与 Eyring 结论式；§9.3 3 项量子修正、校正因子 κ(T) 与隧道效应", "l3": "§9.2 相空间通量严格统计积分推导（大纲已删，已折叠，保留 Eyring 最终结论）；§9.6 变分过渡态理论（CVT / VTST）（整节大纲已删，默认折叠）", "pitfall": "合卷第 3 题（O + HO₂）官方答案采用气相标准态 p⊖ = 1 atm（R' = 0.082），且直接取 ΔH≠ = Eₐ − RT = −4.25 kJ/mol，得 ΔG≠ = 20.63 kJ/mol、ΔS≠ = −83.49 J/(K·mol)；合卷第 4 题为官方必会配分函数计算！"}, {"id": 10, "part": "middle", "tag": "L-H 5行推导高频必考", "title": "第十章 单分子反应动力学", "secs": 4, "quiz": 8, "imgs": 9, "key": "kinetics_sprint26_ch10_v1", "html": "ch10.html", "md": "md/10.md", "mustCount": 9, "l1": "§10.2 Lindemann-Hinshelwood 5 行稳态推导单分子速率常数 k_u 及高压（一级）/低压（二级）极限", "l2": "§10.1 富能分子的 3 种形成来源（碰撞传能/化学活化/辐射吸收）；§10.2 降变（fall-off）定义、1/k_u 倒数线性式与 L-H 理论 4 项不足", "l3": "§10.2 Hinshelwood 修正细节（大纲已删，已折叠）；§10.3 RRK 量子组合与长积分、§10.4 RRKM 繁琐长推导（大纲已删，已折叠）", "pitfall": "Lindemann 理论 5 行稳态推导 + 高低压极限 + 降变曲线 + 倒数式 1/k_u = 1/k_∞ + 1/(k₁P) 务必闭卷滚瓜烂熟；RRK/RRKM 严禁死磕复杂积分，抓假设与高压回归 Eyring 结论！"}, {"id": 11, "part": "lower", "tag": "链反应/爆炸极限判据必背", "title": "第十一章 燃烧化学", "secs": 2, "quiz": 8, "imgs": 10, "key": "kinetics_sprint26_ch11_v1", "html": "ch11.html", "md": "md/11.md", "mustCount": 4, "l1": "§11.2 链载体动力学方程 dn/dt = W₀ − (g−f)n 的三判据（f>g 爆炸、f=g 临界、f<g 稳态）与稳态/积分结论", "l2": "§11.1 链式/直链/支链/退化支链定义、链载体、平均链长定义；§11.2 爆炸、热爆炸 vs 等温爆炸概念、氢氧三重爆炸极限 P_I, P_II, P_III 物理原因与 n(t) 积分结论", "l3": "§11.1 Rice-Herzfeld 乙烷热解长推导、自由基/阴离子聚合反应动力学（大纲已删，已折叠）；§11.3 甲烷燃烧/氧化具体机理（整节大纲已删，默认折叠）", "pitfall": "牢记氢氧体系的分支因子 f = 2k₂[O₂] 与终止因子 g = k₄ + k₅[O₂][M]：第一极限 P_I 由器壁复相终止与链分支竞争决定，第二极限 P_II 由气相三体终止 H+O₂+M→HO₂+M 主导！"}, {"id": 12, "part": "lower", "tag": "大气五层/荧光寿命必会", "title": "第十二章 大气化学", "secs": 3, "quiz": 8, "imgs": 7, "key": "kinetics_sprint26_ch12_v1", "html": "ch12.html", "md": "md/12.md", "mustCount": 5, "l1": "§12.3 荧光寿命 τ_f = 1/(k_f + k_ic + k_isc) 与荧光量子产率 φ_f = k_f τ_f（及 τ_f⁰ = τ_f / φ_f）", "l2": "§12.1 大气五层高度与温度随高度趋势（对流层降 → 平流层升 → 中层降 → 热层升 → 外层）；§12.2 对流层主要组分与微量组分", "l3": "§12.3 T₁ 态磷光衰减冗长推导（已折叠，背概念与 S₁ 荧光式即可）；§12.4 平流层臭氧 Chapman 稳态长推导与 HOₓ/NOₓ/ClOₓ 催化破坏循环细部（整节大纲已删，默认折叠）", "pitfall": "大纲 P34 中层温度趋势错印为“随温度增加而下降”——正确应为“随高度增加而下降”！大气五层温度随高度趋势口诀：降（对流）- 升（平流）- 降（中层）- 升（热层）。"}];
+const THEME_KEY = 'kinetics_sprint26_theme';
+
+function getDoneCount(ch){
+  try {
+    const raw = localStorage.getItem(ch.key);
+    if(raw){
+      const obj = JSON.parse(raw);
+      if(obj && typeof obj === 'object'){
+        return Math.min(ch.secs, Object.values(obj).filter(Boolean).length);
+      }
+    }
+  } catch(e){}
+  return 0;
+}
+
+function render(){
+  const gU = document.getElementById('gridUpper');
+  const gM = document.getElementById('gridMiddle');
+  const gL = document.getElementById('gridLower');
+  gU.innerHTML=''; gM.innerHTML=''; gL.innerHTML='';
+  let totalDone=0, totalSecs=0;
+  CHAPTERS.forEach(ch=>{
+    const d = getDoneCount(ch);
+    totalDone += d; totalSecs += ch.secs;
+    const pct = ch.secs ? Math.round(d/ch.secs*100) : 100;
+    const card = document.createElement('div');
+    card.className='card';
+    card.innerHTML = `
+      <div>
+        <div class="card-top">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span class="ch-num">第 ${ch.id} 章 · ${ch.mustCount} 处高光公式</span>
+            <span class="ch-badge-new">${ch.tag}</span>
+          </div>
+          <span class="ch-stat ${d===ch.secs?'done':''}">${d===ch.secs?'✓ 已通关':`冲刺 ${d}/${ch.secs} 节`}</span>
+        </div>
+        <h3>${ch.title}</h3>
+        <div class="card-tiers">
+          <div class="ct-row l1"><b>🔥 必推：</b>${ch.l1}</div>
+          <div class="ct-row l2"><b>📌 只背：</b>${ch.l2}</div>
+          <div class="ct-row l3"><b>⏭️ 跳过：</b>${ch.l3}</div>
+        </div>
+        <div class="mini-bar-wrap"><div class="mini-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div class="card-actions">
+        <a class="btn-open" href="${ch.html}">📖 打开分级网页版</a>
+        <a class="btn-md" href="${ch.md}">📝 查看分级 Markdown</a>
+        <span class="ch-meta-pill">📄 ${ch.imgs} 原页图</span>
+      </div>`;
+    (ch.part==='upper'?gU:(ch.part==='middle'?gM:gL)).appendChild(card);
+  });
+  const op = totalSecs ? Math.round(totalDone/totalSecs*100) : 0;
+  document.getElementById('overallBar').style.width = op+'%';
+  document.getElementById('overallPill').textContent = `冲刺进度：${totalDone} / ${totalSecs} 节`;
+  document.getElementById('overallText').textContent = `已完成 ${totalDone} / ${totalSecs} 个核心冲刺小节（${op}%，已自动排除 10 个大纲已删节）`;
+  const exam = new Date('2026-12-29T08:30:00+08:00');
+  const diff = Math.ceil((exam - new Date())/(1000*60*60*24));
+  document.getElementById('countdownPill').textContent = diff>0 ? `⏳ 距 12-29 闭卷约 ${diff} 天` : '📅 2026-12-29 闭卷考';
+}
+
+document.getElementById('refreshBtn').addEventListener('click', render);
+const mBox = document.getElementById('matrixBox');
+const mBtn = document.getElementById('toggleMatrixBtn');
+mBtn.addEventListener('click', ()=>{
+  const collapsed = mBox.classList.toggle('matrix-collapsed');
+  mBtn.textContent = collapsed ? '📂 展开全12章总览表' : '📁 收起总览表';
+});
+
+const tb = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.dataset.theme = t==='dark'?'dark':'';
+  tb.textContent = t==='dark'?'☀️ 日间模式':'🌙 夜间模式';
+  try{ localStorage.setItem(THEME_KEY, t==='dark'?'dark':'light'); }catch(e){}
+}
+applyTheme((()=>{ try{ return localStorage.getItem(THEME_KEY)||localStorage.getItem('kinetics_theme')||'light'; }catch(e){ return 'light'; } })());
+tb.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+window.addEventListener('storage', render);
+window.addEventListener('pageshow', render);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
+render();
+</script>
+</body>
+</html>
