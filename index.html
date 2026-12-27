@@ -45,7 +45,18 @@
   .prog-bar-wrap{height:12px;background:var(--border);border-radius:999px;overflow:hidden;margin:10px 0 6px}
   .prog-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--success));width:0%;transition:width .4s ease}
   .prog-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;flex-wrap:wrap;gap:8px}
-  .quick-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:16px}
+  .quick-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:12px}
+  .cs-spotlight{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,var(--primary-bg),var(--surface-2));border:1px solid var(--primary);border-left:5px solid var(--accent);border-radius:12px;padding:13px 16px}
+  [data-theme="dark"] .cs-spotlight{background:linear-gradient(135deg,#1e3a5f,#252248);border-color:var(--primary)}
+  .cs-spot-info{display:flex;flex-direction:column;gap:4px;min-width:220px;flex:1}
+  .cs-spot-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15.2px;font-weight:800;color:var(--primary)}
+  .cs-spot-badge{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--l2-bd)}
+  .cs-spot-desc{font-size:12.8px;color:var(--text);line-height:1.55}
+  .cs-spot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cs-btn-primary{text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));white-space:nowrap;transition:filter .15s ease}
+  .cs-btn-primary:hover{filter:brightness(1.07)}
+  .cs-btn-pdf{text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700;color:var(--primary);background:var(--surface);border:1px solid var(--primary);white-space:nowrap;transition:all .15s ease}
+  .cs-btn-pdf:hover{background:var(--primary);color:#fff}
   .tool-link{display:flex;flex-direction:column;gap:3px;text-decoration:none;background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:11px 14px;color:var(--text);transition:transform .14s ease}
   .tool-link:hover{transform:translateY(-2px);border-color:var(--primary)}
   .tool-link.accent{border-left-color:var(--accent)}
@@ -146,6 +157,20 @@
     <div class="prog-meta">
       <span id="overallText">已完成 0 / 51 个核心冲刺小节（0%，已自动排除 10 个大纲已删节）</span>
       <span>纯本地 <code>file://</code> 双击离线可用 · 独立冲刺进度存储</span>
+    </div>
+
+    <div class="cs-spotlight">
+      <div class="cs-spot-info">
+        <div class="cs-spot-title">
+          <span>⚡ 全12章计算推导套路速查表</span>
+          <span class="cs-spot-badge">考前 5 分钟瞄一眼</span>
+        </div>
+        <div class="cs-spot-desc">覆盖 48 分计算推导大题（4×12 分，含 1 题实验）：每章固定 1/2/3/4 步模板 + 避坑口径提醒，A4 紧凑 4 页可直接打印带去考前翻看</div>
+      </div>
+      <div class="cs-spot-actions">
+        <a class="cs-btn-primary" href="cheatsheet.html">⚡ 网页速查（可跳转伴读）</a>
+        <a class="cs-btn-pdf" href="pdfs/全12章计算推导套路速查表.pdf" target="_blank" rel="noopener">📄 打印版 PDF（4 页）</a>
+      </div>
     </div>
 
     <div class="quick-tools">

@@ -6,12 +6,14 @@
 
 - **站点首页**：https://a2385023963-byte.github.io/ucas-kinetics-sprint/
 - **手机刷题直达**：https://a2385023963-byte.github.io/ucas-kinetics-sprint/quiz.html
+- **全 12 章计算推导套路速查表**：https://a2385023963-byte.github.io/ucas-kinetics-sprint/cheatsheet.html
 
 ## 目录结构
 
 - `index.html`：总览首页与全 12 章导航
 - `quiz.html`：大纲对齐版交互式刷题库（支持手机刷题）
+- `cheatsheet.html`：全 12 章计算推导套路速查表网页版
 - `ch01.html` – `ch12.html`：第 1–12 章分级冲刺讲义
 - `md/`：各章 Markdown 讲义原文
-- `pdfs/`：可打印必背版、默写版及作业知识点 PDF
+- `pdfs/`：可打印必背版、默写版、作业知识点及全 12 章计算推导套路速查表 PDF
 - `assets/`：样式、脚本、KaTeX 与原页扫描图资源
